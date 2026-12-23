@@ -1,33 +1,196 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="免費線上 40Hz 專注聲音、粉紅／褐色噪音與聆聽計時器。Free 40Hz focus sound generator and brown/pink noise timer.">
-  <meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Listening Lab｜免費 40Hz 專注聲音與白噪音網頁版"><meta property="og:description" content="40Hz 專注聲音、粉紅／褐色噪音與聆聽計時器，開啟瀏覽器即可播放。"><meta property="og:url" content="https://amy95031.github.io/listening-lab/"><meta property="og:site_name" content="Listening Lab 聆聽實驗室">
-  <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Listening Lab｜免費 40Hz 專注聲音與白噪音網頁版"><meta name="twitter:description" content="40Hz 專注聲音、粉紅／褐色噪音與專注計時器。">
-  <link rel="canonical" href="https://amy95031.github.io/listening-lab/"><link rel="stylesheet" href="style.css">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Listening Lab｜免費 40Hz 專注聲音與白噪音網頁版">
+  <meta property="og:description" content="40Hz 專注聲音、粉紅／褐色噪音與聆聽計時器，開啟瀏覽器即可播放。">
+  <meta property="og:url" content="https://amy95031.github.io/listening-lab/">
+  <meta property="og:site_name" content="Listening Lab 聆聽實驗室">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Listening Lab｜免費 40Hz 專注聲音與白噪音網頁版">
+  <meta name="twitter:description" content="40Hz 專注聲音、粉紅／褐色噪音與專注計時器。">
+  <link rel="canonical" href="https://amy95031.github.io/listening-lab/">
+  <link rel="stylesheet" href="style.css">
   <title>免費 40Hz 專注聲音、白噪音與聆聽計時器｜Listening Lab</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Listening Lab 聆聽實驗室","url":"https://amy95031.github.io/listening-lab/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and Web Audio API","isAccessibleForFree":true,"inLanguage":["zh-Hant","en"],"description":"免費線上 40Hz 專注聲音、粉紅噪音、褐色噪音與專注計時器。","featureList":["40 Hz focus pulse","Pink noise","Brown noise","Gentle rain","Focus timer"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Listening Lab 的 40Hz 專注聲音是什麼？","acceptedAnswer":{"@type":"Answer","text":"以 40 Hz 柔和振幅調變打造的專注背景音，可自由混入粉紅噪音、褐色噪音或細雨。"}},{"@type":"Question","name":"需要下載 App 嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要，開啟網頁按下播放即可使用。"}},{"@type":"Question","name":"What is the difference between pink and brown noise?","acceptedAnswer":{"@type":"Answer","text":"Pink noise has a balanced, softer character; brown noise emphasizes lower frequencies for a deeper, steadier texture."}}]}</script>
 </head>
 <body>
-  <header class="masthead"><a class="brand" href="#top">Listening Lab <span>聆聽實驗室</span></a><button id="lang" class="quiet" type="button">EN</button></header>
+  <header class="masthead">
+    <a class="brand" href="#top">Listening Lab <span class="brand-sub">聆聽實驗室</span></a>
+    <div class="header-actions">
+      <span class="status-pill" id="statusPill" data-state="idle">
+        <span class="status-dot" aria-hidden="true"></span>
+        <output id="status" aria-live="polite" data-i18n="ready">待命</output>
+      </span>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深淺色模式" title="切換深淺色模式">
+        <svg class="ico-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/></svg>
+        <svg class="ico-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z"/></svg>
+      </button>
+      <button id="lang" class="ghost-btn" type="button">EN</button>
+    </div>
+  </header>
+
   <main id="top">
-    <section class="intro"><p class="kicker" data-i18n="kicker">聲音工作台</p><h1 data-i18n="title">留一點安靜，給正在專注的你。</h1><p class="lede" data-i18n="lede">打開就能自由調配 40Hz 專注音、粉紅噪音、褐色噪音與細雨。</p><p class="search-subtitle" lang="en">Free online 40Hz focus pulse, brown and pink noise mixer, and focus timer.</p><div class="controls"><button id="start" class="primary" type="button" data-i18n="start">開始聆聽</button><button id="stop" class="quiet" type="button" data-i18n="stop">停止</button></div></section>
-    <section class="console" aria-label="Sound mixer"><div class="console-head"><h2 data-i18n="mixer">聲音混音台</h2><output id="status" aria-live="polite" data-i18n="ready">準備就緒</output></div>
-      <div class="tracks">
-        <label class="track"><span><b data-i18n="pulse">40 Hz 專注脈衝</b><small data-i18n="pulseNote">柔和的 40 Hz 振幅調變背景音。</small></span><input id="pulse" type="range" min="0" max="100" value="0" aria-label="40 Hz focus pulse volume"><output>0%</output></label>
-        <label class="track"><span><b data-i18n="pink">粉紅噪音</b><small data-i18n="pinkNote">平衡、柔軟的遮蔽聲。</small></span><input id="pink" type="range" min="0" max="100" value="0" aria-label="Pink noise volume"><output>0%</output></label>
-        <label class="track"><span><b data-i18n="brown">褐色噪音</b><small data-i18n="brownNote">低沉、平穩的底色。</small></span><input id="brown" type="range" min="0" max="100" value="0" aria-label="Brown noise volume"><output>0%</output></label>
-        <label class="track"><span><b data-i18n="rain">細雨</b><small data-i18n="rainNote">濾過的雨聲質地。</small></span><input id="rain" type="range" min="0" max="100" value="0" aria-label="Gentle rain volume"><output>0%</output></label>
+    <section class="desk" aria-label="Sound desk">
+      <div class="desk-head">
+        <h1 data-i18n="title">40Hz 專注聲音工作台</h1>
+        <p class="lede" data-i18n="lede">本機瀏覽器即時合成 40Hz 脈衝、粉紅噪音、褐色噪音與細雨，無追蹤、零外部請求。</p>
       </div>
-      <div class="master"><label for="master" data-i18n="master">總音量（內建限制器）</label><input id="master" type="range" min="0" max="100" value="35"><output id="masterValue">35%</output></div>
+
+      <div class="scope-frame" aria-label="Live acoustic waveform">
+        <div class="scope-meta">
+          <span class="mono" id="scopePreset">DEEP FOCUS</span>
+          <span class="mono" id="scopeReadout">IDLE · -∞ dBFS</span>
+        </div>
+        <canvas id="scope" width="704" height="96"></canvas>
+      </div>
+
+      <div class="transport">
+        <div class="transport-main">
+          <button id="playToggle" class="primary-btn" type="button">
+            <svg class="ico-play" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8Z"/></svg>
+            <svg class="ico-pause" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.8" width="3.2" height="10.4" rx="0.6"/><rect x="9.3" y="2.8" width="3.2" height="10.4" rx="0.6"/></svg>
+            <span id="playLabel" data-i18n="start">開始聆聽</span>
+          </button>
+          <button id="resetMix" class="ghost-btn" type="button" data-i18n="resetMix">歸零</button>
+          <span class="shortcut-hint mono" data-i18n="shortcut">Space 播放／暫停</span>
+        </div>
+        <div class="presets" role="group" aria-label="Sound presets">
+          <button class="pill active" type="button" data-preset="focus" data-i18n="presetFocus">深度專注</button>
+          <button class="pill" type="button" data-preset="rain" data-i18n="presetRain">雨聲閱讀</button>
+          <button class="pill" type="button" data-preset="mask" data-i18n="presetMask">低頻屏蔽</button>
+          <button class="pill" type="button" data-preset="pulse" data-i18n="presetPulse">純 40Hz</button>
+        </div>
+      </div>
+
+      <div class="mixer" aria-label="Sound mixer">
+        <div class="channel">
+          <div class="channel-info">
+            <label for="pulse" data-i18n="pulse">40 Hz 專注脈衝</label>
+            <span class="channel-note" data-i18n="pulseNote">180 Hz 柔和載波以 40 Hz 振幅調變</span>
+          </div>
+          <div class="channel-ctrl">
+            <input id="pulse" type="range" min="0" max="100" value="35" aria-label="40 Hz focus pulse volume">
+            <output class="mono" for="pulse">35%</output>
+          </div>
+        </div>
+
+        <div class="channel">
+          <div class="channel-info">
+            <label for="pink" data-i18n="pink">粉紅噪音</label>
+            <span class="channel-note" data-i18n="pinkNote">均衡柔和的環境遮蔽聲</span>
+          </div>
+          <div class="channel-ctrl">
+            <input id="pink" type="range" min="0" max="100" value="0" aria-label="Pink noise volume">
+            <output class="mono" for="pink">0%</output>
+          </div>
+        </div>
+
+        <div class="channel">
+          <div class="channel-info">
+            <label for="brown" data-i18n="brown">褐色噪音</label>
+            <span class="channel-note" data-i18n="brownNote">低沉平穩的低頻底色</span>
+          </div>
+          <div class="channel-ctrl">
+            <input id="brown" type="range" min="0" max="100" value="45" aria-label="Brown noise volume">
+            <output class="mono" for="brown">45%</output>
+          </div>
+        </div>
+
+        <div class="channel">
+          <div class="channel-info">
+            <label for="rain" data-i18n="rain">細雨</label>
+            <span class="channel-note" data-i18n="rainNote">2.2 kHz 低通濾波雨聲質地</span>
+          </div>
+          <div class="channel-ctrl">
+            <input id="rain" type="range" min="0" max="100" value="0" aria-label="Gentle rain volume">
+            <output class="mono" for="rain">0%</output>
+          </div>
+        </div>
+
+        <div class="channel channel-master">
+          <div class="channel-info">
+            <label for="master" data-i18n="master">總音量</label>
+            <span class="channel-note" data-i18n="masterNote">內建 -12 dBFS 響度限制器保護雙耳</span>
+          </div>
+          <div class="channel-ctrl">
+            <input id="master" type="range" min="0" max="100" value="40" aria-label="Master volume">
+            <output class="mono" id="masterValue" for="master">40%</output>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="timer"><div><p class="kicker" data-i18n="timerKicker">聽覺友善計時</p><h2 id="clock">25:00</h2><p id="timerState" data-i18n="timerReady">選擇時長，然後開始。</p></div><div class="timer-actions"><label for="minutes" data-i18n="minutes">分鐘</label><select id="minutes"><option>15</option><option selected>25</option><option>45</option><option>60</option></select><button id="timerStart" class="quiet" type="button" data-i18n="timerStart">開始計時</button></div></section>
-    <aside class="safety"><h2 data-i18n="safeTitle">聽覺休息提醒</h2><p data-i18n="safeText">建議保持柔和舒適的音量，每專注 25 到 45 分鐘讓耳朵休息一下。</p></aside>
-    <section class="seo-copy" aria-labelledby="sound-guide-title"><p class="kicker">Browser-based sound desk</p><h2 id="sound-guide-title">40Hz 專注聲音與讀書白噪音網頁版</h2><p>為讀書、寫作與深度工作打造的聲音混音台。自由混合 40Hz 專注脈衝、粉紅噪音、褐色噪音與細雨，搭配專注計時器立刻進入心流。</p><h3 lang="en">Brown and pink noise timer for focused work</h3><p lang="en">Set a timer, dial in a comfortable volume, and blend the sound texture that helps you stay in flow.</p></section>
-    <section class="faq" aria-labelledby="faq-title"><p class="kicker">FAQ / 常見問題</p><h2 id="faq-title">關於專注聲音與白噪音</h2><details><summary>40Hz 專注聲音是什麼？</summary><p>以 40Hz 柔和振幅調變的穩定節奏音，可單獨聽或混入細雨、褐色噪音搭配工作節奏。</p></details><details><summary>需要下載 App 嗎？</summary><p>不需要，直接在瀏覽器開啟即可播放。</p></details><details><summary>粉紅噪音和褐色噪音差在哪裡？</summary><p>粉紅噪音均衡柔和；褐色噪音低頻感較明顯、聽起來較沉穩，挑自己聽起來最舒服的即可。</p></details></section>
-    <nav class="links"><a href="https://millionkit.pages.dev/zh-tw/" target="_blank" rel="noopener noreferrer">MillionKit 工具集</a><a href="https://www.youtube.com/@deptoverthink" target="_blank" rel="noopener noreferrer" aria-label="Overthink Dept promo" data-i18n="overthink">Overthink Dept</a><a href="https://www.youtube.com/@milliesaves" target="_blank" rel="noopener noreferrer" aria-label="Science Channel promo" data-i18n="science">米莉存老本｜科普頻道</a></nav>
-  </main><footer data-i18n="footer">所有聲音皆在本機瀏覽器生成。</footer><script src="app.js"></script>
-</body></html>
+
+    <section class="timer-block" aria-label="Focus timer">
+      <div class="timer-top">
+        <div>
+          <h2 data-i18n="timerTitle">專注計時器</h2>
+          <p id="timerState" class="muted" data-i18n="timerReady">選擇時長後開始倒數，結束可自動淡出聲音。</p>
+        </div>
+        <div class="timer-clock mono" id="clock">25:00</div>
+      </div>
+
+      <div class="timer-progress" aria-hidden="true">
+        <div class="timer-bar" id="timerBar"></div>
+      </div>
+
+      <div class="timer-bottom">
+        <div class="duration-pills" role="group" aria-label="Timer duration">
+          <button class="pill" type="button" data-mins="15">15m</button>
+          <button class="pill active" type="button" data-mins="25">25m</button>
+          <button class="pill" type="button" data-mins="45">45m</button>
+          <button class="pill" type="button" data-mins="60">60m</button>
+        </div>
+        <div class="timer-controls">
+          <label class="fade-check">
+            <input type="checkbox" id="autoFade" checked>
+            <span data-i18n="autoFade">結束自動淡出</span>
+          </label>
+          <button id="timerStart" class="primary-btn small" type="button" data-i18n="timerStart">開始計時</button>
+          <button id="timerReset" class="ghost-btn small" type="button" data-i18n="timerReset">重設</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="safety" aria-label="Listening safety">
+      <h2 data-i18n="safeTitle">聽覺休息提醒</h2>
+      <p data-i18n="safeText">請保持柔和舒適的音量，每專注 25 到 45 分鐘讓耳朵休息片刻。本工具僅為一般背景聲音合成，非聽力測試、分貝計或醫療建議。</p>
+    </aside>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="faqTitle">常見問題</h2>
+      <details>
+        <summary data-i18n="faq1Q">40Hz 專注聲音是什麼？</summary>
+        <p data-i18n="faq1A">以 40Hz 柔和振幅調變打造的穩定背景音，可單獨播放，或混入細雨、褐色噪音搭配讀書與深度工作節奏。</p>
+      </details>
+      <details>
+        <summary data-i18n="faq2Q">需要下載 App 或登入帳號嗎？</summary>
+        <p data-i18n="faq2A">不需要。所有聲音都在你的瀏覽器內透過 Web Audio API 即時運算生成，不連網也能播放，也不會上傳任何資料。</p>
+      </details>
+      <details>
+        <summary data-i18n="faq3Q">粉紅噪音和褐色噪音差在哪裡？</summary>
+        <p data-i18n="faq3A">粉紅噪音頻率分布均衡柔和，適合遮蔽環境人聲；褐色噪音強調低頻、聽起來更低沉平穩，選擇耳朵最放鬆的組合即可。</p>
+      </details>
+    </section>
+
+    <nav class="links" aria-label="Related projects">
+      <a href="https://millionkit.pages.dev/zh-tw/" target="_blank" rel="noopener noreferrer" data-i18n="millionkit">MillionKit 工具集</a>
+      <a href="https://www.youtube.com/@deptoverthink" target="_blank" rel="noopener noreferrer" data-i18n="overthink">Overthink Dept</a>
+      <a href="https://www.youtube.com/@milliesaves" target="_blank" rel="noopener noreferrer" data-i18n="science">米莉存老本｜科普頻道</a>
+    </nav>
+  </main>
+
+  <footer>
+    <span data-i18n="footer">所有聲音皆在本機瀏覽器生成，零追蹤、零外部字型請求。</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
