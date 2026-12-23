@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amy95031.github.io/listening-lab/sitemap.xml

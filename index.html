@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="免費線上 40Hz 專注聲音、粉紅／褐色噪音與聆聽計時器。Free 40Hz focus sound generator and brown/pink noise timer.">
+  <meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Listening Lab｜免費 40Hz 專注聲音與白噪音網頁版"><meta property="og:description" content="40Hz 專注聲音、粉紅／褐色噪音與聆聽計時器，開啟瀏覽器即可播放。"><meta property="og:url" content="https://amy95031.github.io/listening-lab/"><meta property="og:site_name" content="Listening Lab 聆聽實驗室">
+  <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Listening Lab｜免費 40Hz 專注聲音與白噪音網頁版"><meta name="twitter:description" content="40Hz 專注聲音、粉紅／褐色噪音與專注計時器。">
+  <link rel="canonical" href="https://amy95031.github.io/listening-lab/"><link rel="stylesheet" href="style.css">
+  <title>免費 40Hz 專注聲音、白噪音與聆聽計時器｜Listening Lab</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Listening Lab 聆聽實驗室","url":"https://amy95031.github.io/listening-lab/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and Web Audio API","isAccessibleForFree":true,"inLanguage":["zh-Hant","en"],"description":"免費線上 40Hz 專注聲音、粉紅噪音、褐色噪音與專注計時器。","featureList":["40 Hz focus pulse","Pink noise","Brown noise","Gentle rain","Focus timer"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Listening Lab 的 40Hz 專注聲音是什麼？","acceptedAnswer":{"@type":"Answer","text":"以 40 Hz 柔和振幅調變打造的專注背景音，可自由混入粉紅噪音、褐色噪音或細雨。"}},{"@type":"Question","name":"需要下載 App 嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要，開啟網頁按下播放即可使用。"}},{"@type":"Question","name":"What is the difference between pink and brown noise?","acceptedAnswer":{"@type":"Answer","text":"Pink noise has a balanced, softer character; brown noise emphasizes lower frequencies for a deeper, steadier texture."}}]}</script>
+</head>
+<body>
+  <header class="masthead"><a class="brand" href="#top">Listening Lab <span>聆聽實驗室</span></a><button id="lang" class="quiet" type="button">EN</button></header>
+  <main id="top">
+    <section class="intro"><p class="kicker" data-i18n="kicker">聲音工作台</p><h1 data-i18n="title">留一點安靜，給正在專注的你。</h1><p class="lede" data-i18n="lede">打開就能自由調配 40Hz 專注音、粉紅噪音、褐色噪音與細雨。</p><p class="search-subtitle" lang="en">Free online 40Hz focus pulse, brown and pink noise mixer, and focus timer.</p><div class="controls"><button id="start" class="primary" type="button" data-i18n="start">開始聆聽</button><button id="stop" class="quiet" type="button" data-i18n="stop">停止</button></div></section>
+    <section class="console" aria-label="Sound mixer"><div class="console-head"><h2 data-i18n="mixer">聲音混音台</h2><output id="status" aria-live="polite" data-i18n="ready">準備就緒</output></div>
+      <div class="tracks">
+        <label class="track"><span><b data-i18n="pulse">40 Hz 專注脈衝</b><small data-i18n="pulseNote">柔和的 40 Hz 振幅調變背景音。</small></span><input id="pulse" type="range" min="0" max="100" value="0" aria-label="40 Hz focus pulse volume"><output>0%</output></label>
+        <label class="track"><span><b data-i18n="pink">粉紅噪音</b><small data-i18n="pinkNote">平衡、柔軟的遮蔽聲。</small></span><input id="pink" type="range" min="0" max="100" value="0" aria-label="Pink noise volume"><output>0%</output></label>
+        <label class="track"><span><b data-i18n="brown">褐色噪音</b><small data-i18n="brownNote">低沉、平穩的底色。</small></span><input id="brown" type="range" min="0" max="100" value="0" aria-label="Brown noise volume"><output>0%</output></label>
+        <label class="track"><span><b data-i18n="rain">細雨</b><small data-i18n="rainNote">濾過的雨聲質地。</small></span><input id="rain" type="range" min="0" max="100" value="0" aria-label="Gentle rain volume"><output>0%</output></label>
+      </div>
+      <div class="master"><label for="master" data-i18n="master">總音量（內建限制器）</label><input id="master" type="range" min="0" max="100" value="35"><output id="masterValue">35%</output></div>
+    </section>
+    <section class="timer"><div><p class="kicker" data-i18n="timerKicker">聽覺友善計時</p><h2 id="clock">25:00</h2><p id="timerState" data-i18n="timerReady">選擇時長，然後開始。</p></div><div class="timer-actions"><label for="minutes" data-i18n="minutes">分鐘</label><select id="minutes"><option>15</option><option selected>25</option><option>45</option><option>60</option></select><button id="timerStart" class="quiet" type="button" data-i18n="timerStart">開始計時</button></div></section>
+    <aside class="safety"><h2 data-i18n="safeTitle">聽覺休息提醒</h2><p data-i18n="safeText">建議保持柔和舒適的音量，每專注 25 到 45 分鐘讓耳朵休息一下。</p></aside>
+    <section class="seo-copy" aria-labelledby="sound-guide-title"><p class="kicker">Browser-based sound desk</p><h2 id="sound-guide-title">40Hz 專注聲音與讀書白噪音網頁版</h2><p>為讀書、寫作與深度工作打造的聲音混音台。自由混合 40Hz 專注脈衝、粉紅噪音、褐色噪音與細雨，搭配專注計時器立刻進入心流。</p><h3 lang="en">Brown and pink noise timer for focused work</h3><p lang="en">Set a timer, dial in a comfortable volume, and blend the sound texture that helps you stay in flow.</p></section>
+    <section class="faq" aria-labelledby="faq-title"><p class="kicker">FAQ / 常見問題</p><h2 id="faq-title">關於專注聲音與白噪音</h2><details><summary>40Hz 專注聲音是什麼？</summary><p>以 40Hz 柔和振幅調變的穩定節奏音，可單獨聽或混入細雨、褐色噪音搭配工作節奏。</p></details><details><summary>需要下載 App 嗎？</summary><p>不需要，直接在瀏覽器開啟即可播放。</p></details><details><summary>粉紅噪音和褐色噪音差在哪裡？</summary><p>粉紅噪音均衡柔和；褐色噪音低頻感較明顯、聽起來較沉穩，挑自己聽起來最舒服的即可。</p></details></section>
+    <nav class="links"><a href="https://millionkit.pages.dev/zh-tw/" target="_blank" rel="noopener noreferrer">MillionKit 工具集</a><a href="https://www.youtube.com/@deptoverthink" target="_blank" rel="noopener noreferrer" aria-label="Overthink Dept promo" data-i18n="overthink">Overthink Dept</a><a href="https://www.youtube.com/@milliesaves" target="_blank" rel="noopener noreferrer" aria-label="Science Channel promo" data-i18n="science">米莉存老本｜科普頻道</a></nav>
+  </main><footer data-i18n="footer">所有聲音皆在本機瀏覽器生成。</footer><script src="app.js"></script>
+</body></html>
